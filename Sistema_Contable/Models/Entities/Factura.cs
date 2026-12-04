@@ -8,6 +8,7 @@ namespace Sistema_Contable.Models.Entities
     {
         [Key]
         [Column("id")]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public Guid Id { get; set; }
 
         [Column("empresa_id")]

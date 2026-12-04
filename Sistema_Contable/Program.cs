@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
+using Sistema_Contable.Services;
 using Sistema_Contable.Data;
-using Scalar.AspNetCore; // 👈 Importante para que reconozca Scalar
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +14,10 @@ builder.Services.AddControllers();
 
 // OpenAPI nativo + Scalar
 builder.Services.AddOpenApi();
+
+// Registrar servicios
+builder.Services.AddScoped<IEmailService, EmailService>();
+builder.Services.AddScoped<IFacturaXmlService, FacturaXmlService>();
 
 var app = builder.Build();
 
